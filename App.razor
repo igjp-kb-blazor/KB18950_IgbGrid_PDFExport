@@ -1,4 +1,7 @@
-﻿<div style="max-width: 900px; margin: auto; padding: 24px; display: flex; flex-direction: column; gap: 24px;">
+﻿@inject IJSRuntime JSRuntime
+@inject ILogger<App> Logger
+
+<div style="max-width: 900px; margin: auto; padding: 24px; display: flex; flex-direction: column; gap: 24px;">
     <IgbGrid Data="_employees"
              PrimaryKey="@nameof(Employee.Id)"
              AutoGenerate="false"
@@ -6,10 +9,15 @@
              Width="100%">
         <IgbGridToolbar>
             <IgbGridToolbarActions>
+            @* フォントを読み込み終わるまで、エクスポート機能は無効にする *@
+            @if (_fontsPreloaded)
+            {
                 <IgbGridToolbarExporter ExportCSV="false"
                                         ExportExcel="false"
                                         ExportPDF="true"
+                                        ExportStartedScript="onExportStarted"
                                         Filename="employees"></IgbGridToolbarExporter>
+            }
             </IgbGridToolbarActions>
         </IgbGridToolbar>
         <IgbColumn Field="@nameof(Employee.Id)" Header="ID" DataType="GridColumnDataType.Number" Hidden="true"></IgbColumn>
@@ -41,4 +49,23 @@
         new() { Id = 5, Name = "伊藤 健太", Department = "エンジニアリング", Position = "ジュニア開発者", Salary = 6500000, HireDate = new(2023, 2, 5) },
         new() { Id = 6, Name = "渡辺 恵子", Department = "人事", Position = "人事スペシャリスト", Salary = 7500000, HireDate = new(2022, 5, 12) },
     ];
+
+    private bool _fontsPreloaded;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (this.RendererInfo.IsInteractive)
+        {
+            try
+            {
+                // 日本語フォントが読み込み完了するまで待機
+                await JSRuntime.GetValueAsync<object>("fontsPreloadTask");
+                _fontsPreloaded = true;
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Error preloading fonts: {Message}", ex.Message);
+            }
+        }
+    }
 }
