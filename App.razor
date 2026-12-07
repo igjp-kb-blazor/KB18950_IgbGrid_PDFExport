@@ -1,0 +1,44 @@
+﻿<div style="max-width: 900px; margin: auto; padding: 24px; display: flex; flex-direction: column; gap: 24px;">
+    <IgbGrid Data="_employees"
+             PrimaryKey="@nameof(Employee.Id)"
+             AutoGenerate="false"
+             Height="420px"
+             Width="100%">
+        <IgbGridToolbar>
+            <IgbGridToolbarActions>
+                <IgbGridToolbarExporter ExportCSV="false"
+                                        ExportExcel="false"
+                                        ExportPDF="true"
+                                        Filename="employees"></IgbGridToolbarExporter>
+            </IgbGridToolbarActions>
+        </IgbGridToolbar>
+        <IgbColumn Field="@nameof(Employee.Id)" Header="ID" DataType="GridColumnDataType.Number" Hidden="true"></IgbColumn>
+        <IgbColumn Field="@nameof(Employee.Name)" Header="氏名" Sortable="true" Resizable="true"></IgbColumn>
+        <IgbColumn Field="@nameof(Employee.Department)" Header="部署" Sortable="true"></IgbColumn>
+        <IgbColumn Field="@nameof(Employee.Position)" Header="役職" Sortable="true"></IgbColumn>
+        <IgbColumn Field="@nameof(Employee.Salary)" Header="給与" DataType="GridColumnDataType.Currency" Sortable="true"></IgbColumn>
+        <IgbColumn Field="@nameof(Employee.HireDate)" Header="入社日" DataType="GridColumnDataType.Date" Sortable="true"></IgbColumn>
+    </IgbGrid>
+</div>
+
+@code {
+    public class Employee
+    {
+        public int Id { get; set; }
+        public string? Name { get; set; }
+        public string? Department { get; set; }
+        public string? Position { get; set; }
+        public int Salary { get; set; }
+        public DateTime HireDate { get; set; }
+    }
+
+    private List<Employee> _employees =
+    [
+        new() { Id = 1, Name = "田中 太郎", Department = "エンジニアリング", Position = "シニア開発者", Salary = 9500000, HireDate = new(2020, 1, 15) },
+        new() { Id = 2, Name = "佐藤 花子", Department = "デザイン", Position = "UXデザイナー", Salary = 8500000, HireDate = new(2019, 6, 1) },
+        new() { Id = 3, Name = "鈴木 一郎", Department = "エンジニアリング", Position = "テックリード", Salary = 11000000, HireDate = new(2018, 3, 10) },
+        new() { Id = 4, Name = "高橋 美咲", Department = "マーケティング", Position = "マーケティングマネージャー", Salary = 9000000, HireDate = new(2021, 9, 20) },
+        new() { Id = 5, Name = "伊藤 健太", Department = "エンジニアリング", Position = "ジュニア開発者", Salary = 6500000, HireDate = new(2023, 2, 5) },
+        new() { Id = 6, Name = "渡辺 恵子", Department = "人事", Position = "人事スペシャリスト", Salary = 7500000, HireDate = new(2022, 5, 12) },
+    ];
+}
